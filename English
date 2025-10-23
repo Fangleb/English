@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вивчення англійської мови</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .word-pair {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .word-pair span {
+            cursor: pointer;
+            color: #0066cc;
+        }
+        .word-pair span:hover {
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100px;
+            margin-top: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Вивчення англійської мови</h1>
+    <div class="buttons">
+        <button onclick="showTopic('colors')">Кольори</button>
+        <button onclick="showTopic('numbers')">Числа</button>
+        <button onclick="showTopic('days')">Дні тижня</button>
+        <button onclick="showTopic('animals')">Тварини</button>
+        <button onclick="showTopic('family')">Сім'я</button>
+    </div>
+
+    <!-- Контент для кожної теми -->
+    <div id="colors" class="content">
+        <h2>Кольори</h2>
+        <div class="word-pair"><span onclick="playSound('red', 'https://via.placeholder.com/100?text=Red')">Red</span><span>Червоний</span></div>
+        <div class="word-pair"><span onclick="playSound('blue', 'https://via.placeholder.com/100?text=Blue')">Blue</span><span>Синій</span></div>
+        <img id="colors-img" src="" alt="Image">
+    </div>
+    <div id="numbers" class="content">
+        <h2>Числа</h2>
+        <div class="word-pair"><span onclick="playSound('five', 'https://via.placeholder.com/100?text=Five')">Five</span><span>П'ять</span></div>
+        <div class="word-pair"><span onclick="playSound('ten', 'https://via.placeholder.com/100?text=Ten')">Ten</span><span>Десять</span></div>
+        <img id="numbers-img" src="" alt="Image">
+    </div>
+    <div id="days" class="content">
+        <h2>Дні тижня</h2>
+        <div class="word-pair"><span onclick="playSound('monday', 'https://via.placeholder.com/100?text=Monday')">Monday</span><span>Понеділок</span></div>
+        <div class="word-pair"><span onclick="playSound('friday', 'https://via.placeholder.com/100?text=Friday')">Friday</span><span>П'ятниця</span></div>
+        <img id="days-img" src="" alt="Image">
+    </div>
+    <div id="animals" class="content">
+        <h2>Тварини</h2>
+        <div class="word-pair"><span onclick="playSound('cat', 'https://via.placeholder.com/100?text=Cat')">Cat</span><span>Кіт</span></div>
+        <div class="word-pair"><span onclick="playSound('dog', 'https://via.placeholder.com/100?text=Dog')">Dog</span><span>Собака</span></div>
+        <img id="animals-img" src="" alt="Image">
+    </div>
+    <div id="family" class="content">
+        <h2>Сім'я</h2>
+        <div class="word-pair"><span onclick="playSound('mother', 'https://via.placeholder.com/100?text=Mother')">Mother</span><span>Мама</span></div>
+        <div class="word-pair"><span onclick="playSound('father', 'https://via.placeholder.com/100?text=Father')">Father</span><span>Тато</span></div>
+        <img id="family-img" src="" alt="Image">
+    </div>
+
+    <script>
+        // Дані для озвучення (замість URL використовуємо текст для синтезу мовлення)
+        const words = {
+            'red': 'Red', 'blue': 'Blue',
+            'five': 'Five', 'ten': 'Ten',
+            'monday': 'Monday', 'friday': 'Friday',
+            'cat': 'Cat', 'dog': 'Dog',
+            'mother': 'Mother', 'father': 'Father'
+        };
+
+        function showTopic(topic) {
+            // Приховуємо всі секції
+            document.querySelectorAll('.content').forEach(content => {
+                content.style.display = 'none';
+                content.querySelector('img').style.display = 'none';
+            });
+            // Показуємо вибрану тему
+            const selectedContent = document.getElementById(topic);
+            selectedContent.style.display = 'block';
+        }
+
+        function playSound(word, imageUrl) {
+            // Озвучення слова
+            const utterance = new SpeechSynthesisUtterance(words[word]);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+
+            // Показ анімованої картинки
+            const topic = Object.keys(words).find(key => words[key] === words[word]);
+            const img = document.querySelector(`#${getTopic(word)}-img`);
+            img.src = imageUrl;
+            img.style.display = 'block';
+        }
+
+        // Визначаємо тему для слова
+        function getTopic(word) {
+            if (['red', 'blue'].includes(word)) return 'colors';
+            if (['five', 'ten'].includes(word)) return 'numbers';
+            if (['monday', 'friday'].includes(word)) return 'days';
+            if (['cat', 'dog'].includes(word)) return 'animals';
+            if (['mother', 'father'].includes(word)) return 'family';
+        }
+    </script>
+</body>
+</html>
